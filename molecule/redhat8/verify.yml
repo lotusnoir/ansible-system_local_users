@@ -21,6 +21,12 @@
       changed_when: false
       failed_when: __check.stdout != 'titi'
 
+    - name: Check a user keeps its other groups
+      ansible.builtin.command: 'id -nG molecule_groups'
+      register: __check
+      changed_when: false
+      failed_when: "'games' not in __check.stdout.split() or 'users' not in __check.stdout.split()"
+
     - name: Check a removed user does not exist
       ansible.builtin.command: 'getent passwd molecule_removed'
       register: __check

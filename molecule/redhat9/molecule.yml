@@ -16,6 +16,7 @@ scenario:
   test_sequence:
     - destroy
     - create
+    - prepare
     - converge
     - idempotence
     - verify
@@ -52,6 +53,7 @@ provisioner:
       ssh_args: -o ControlMaster=auto -o ControlPersist=600s
   log: true
   playbooks:
+    prepare: prepare.yml
     converge: playbook.yml
 
 verifier:

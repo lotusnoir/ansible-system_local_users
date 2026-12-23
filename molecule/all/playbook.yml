@@ -26,5 +26,8 @@
             home: /tmp/titi
             create_home: true
             system: true
+            groups: users
+          - name: molecule_groups
+            groups: users
           - name: molecule_removed
             state: absent

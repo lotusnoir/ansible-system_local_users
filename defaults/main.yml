@@ -10,5 +10,6 @@
 #     home: /tmp
 #     password: StrongPass
 #     groups: "sudo"
+#     append: false # default true: the other groups of the user are kept
 #     ssh_keys:
 #       - "ssh-ed25519 AJFN!&FKTE5AAAAIIoNQBADJSBq6x5KIPIAAMwAtvITIhfi5aJiy mysuperkey"

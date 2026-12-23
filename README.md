@@ -33,6 +33,11 @@ none
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
 
+### Notes
+
+> `groups` of a user are added to the groups it already has. With `append: false`, the user is removed from its other groups.
+>
+
 ## Examples
 
 ```yaml
