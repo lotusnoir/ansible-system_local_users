@@ -1,12 +1,20 @@
 ---
 - name: "Ensure all groups exists"
   ansible.builtin.include_tasks: add_group.yml
-  with_items:
-    - "{{ local_groups | default([]) }}"
-  when: local_groups is defined
+  loop: "{{ local_groups | default([]) | rejectattr('state', 'defined') + local_groups | default([]) | selectattr('state', 'defined') | rejectattr('state', 'equalto', 'absent') }}"
+  loop_control:
+    label: "{{ item.name }}"
 
 - name: "Ensure all users exists"
   ansible.builtin.include_tasks: add_user.yml
-  with_items:
-    - "{{ local_users | default([]) }}"
-  when: local_users is defined
+  loop: "{{ local_users | default([]) }}"
+  # Without it, the passwords are displayed
+  loop_control:
+    label: "{{ item.name }}"
+
+# After the users: the primary group of a user cannot be removed
+- name: "Remove groups"
+  ansible.builtin.include_tasks: add_group.yml
+  loop: "{{ local_groups | default([]) | selectattr('state', 'defined') | selectattr('state', 'equalto', 'absent') }}"
+  loop_control:
+    label: "{{ item.name }}"

@@ -7,7 +7,8 @@
     group: "{{ item.group | default(omit) }}"
     groups: "{{ item.groups | default(omit) }}"
     append: "{{ item.append | default(true) if item.groups | default('') | length > 0 else omit }}"
-    shell: "{{ item.shell | default('/bin/bash') }}"
+    # A system account keeps its own shell
+    shell: "{{ item.shell | default(omit if item.system | default(false) | bool else '/bin/bash') }}"
     comment: "{{ item.comment | default(omit) }}"
     home: "{{ item.home | default(omit) }}"
     password: "{{ (item.password | password_hash('sha512')) if item.password is defined else omit }}"
